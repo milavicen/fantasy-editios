@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fantasy Editions | Mercado de Libros Exclusivos</title>
+    <style>
+        /* Variables de diseño con base en azul petróleo y acentos dorados */
+        :root {
+            --bg-principal: #0d1b2a;
+            --bg-secundario: #1b263b;
+            --color-oro: #e0a96d;
+            --color-oro-brillo: #f4d06f;
+            --texto-claro: #e0e1dd;
+            --texto-mutado: #a3b18a;
+            --borde-elegante: rgba(224, 169, 109, 0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            background-color: var(--bg-principal);
+        }
+
+        body {
+            font-family: 'Playfair Display', 'Georgia', serif;
+            background-color: transparent;
+            color: var(--texto-claro);
+            line-height: 1.6;
+            padding-bottom: 60px;
+            overflow-x: hidden;
+        }
+
+        /* Fondo decorativo fijo: olas tipo "papel cortado" con textura punteada y líneas doradas */
+        .bg-decor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .bg-decor-side {
+            position: absolute;
+            top: 0;
+            height: 100%;
+            width: 360px;
+        }
+
+        .bg-decor-side.left {
+            left: 0;
+        }
+
+        .bg-decor-side.right {
+            right: 0;
+        }
+
+        .bg-decor-side svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        @media (max-width: 700px) {
+            .bg-decor-side {
+                width: 130px;
+                opacity: 0.6;
+            }
+        }
+
+        header {
+            background-color: var(--bg-secundario);
+            border-bottom: 2px solid var(--color-oro);
+            padding: 20px 4%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+        }
+
+        .logo-container h1 {
+            font-size: 24px;
+            color: var(--color-oro);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .logo-container p {
+            font-size: 11px;
+            font-family: 'Courier New', monospace;
+            color: #8ecae6;
+            letter-spacing: 1px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-link {
+            color: var(--texto-claro);
+            text-decoration: none;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--color-oro);
+        }
+
+        /* Menú desplegable del botón Catálogo */
+        .nav-dropdown {
+            position: relative;
+        }
+
+        .nav-dropdown-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .nav-dropdown-menu {
+            position: absolute;
+            top: calc(100% + 14px);
+            left: 0;
+            min-width: 220px;
+            max-height: 70vh;
+            overflow-y: auto;
+            background-color: var(--bg-secundario);
+            border: 1px solid var(--borde-elegante);
+            border-radius: 6px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+            opacity: 0;
+            transform: translateY(-8px);
+            pointer-events: none;
+            transition: opacity 0.25s, transform 0.25s;
+            z-index: 200;
+        }
+
+        .nav-dropdown-menu.active {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .menu-item {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 11px 18px;
+            font-size: 13px;
+            font-family: sans-serif;
+            color: var(--texto-claro);
+            background: none;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .menu-item:hover {
+            background-color: rgba(224, 169, 109, 0.12);
+            color: var(--color-oro);
+        }
+
+        .menu-item-reset {
+            color: var(--color-oro);
+            font-weight: bold;
+            border-bottom: 1px solid var(--borde-elegante);
+        }
+
+        .menu-section {
+            border-top: 1px solid var(--borde-elegante);
+            padding: 10px 0 4px;
+        }
+
+        .menu-section-title {
+            display: block;
+            padding: 4px 18px 6px;
+            font-size: 10px;
+            font-family: sans-serif;
+            color: var(--texto-mutado);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cart-icon-container {
+            position: relative;
+            cursor: pointer;
+            background: rgba(224, 169, 109, 0.1);
+            padding: 10px 15px;
+            border-radius: 4px;
+            border: 1px solid var(--borde-elegante);
+            transition: all 0.3s;
+        }
+
+        .cart-icon-container:hover {
+            background: rgba(224, 169, 109, 0.2);
+            border-color: var(--color-oro);
+        }
+
+        .account-icon-container {
+            cursor: pointer;
+            background: rgba(224, 169, 109, 0.1);
+            padding: 10px 15px;
+            border-radius: 4px;
+            border: 1px solid var(--borde-elegante);
+            transition: all 0.3s;
+            font-family: sans-serif;
+        }
+
+        .account-icon-container:hover {
+            background: rgba(224, 169, 109, 0.2);
+            border-color: var(--color-oro);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--color-oro);
+            color: var(--bg-principal);
+            font-weight: bold;
+            font-size: 12px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: sans-serif;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: radial-gradient(ellipse at center, rgba(13,27,42,0.55) 0%, rgba(13,27,42,0.92) 75%);
+            border-bottom: 1px solid var(--borde-elegante);
+            position: relative;
+        }
+
+        .hero h2 {
+            font-size: 36px;
+            color: var(--texto-claro);
+            margin-bottom: 10px;
+            font-weight: 400;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: #8ecae6;
+            max-width: 600px;
+            margin: 0 auto;
+            font-style: italic;
+        }
+
+        /* Pequeño adorno curvo dorado, detalle de fantasía sutil */
+        .flourish-divider {
+            display: block;
+            width: 200px;
+            height: 22px;
+            margin: 22px auto 0;
+            opacity: 0.7;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            color: var(--color-oro);
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-left: 4px solid var(--color-oro);
+            padding-left: 12px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .section-title::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--color-oro) 0%, transparent 90%);
+            opacity: 0.5;
+        }
+
+        /* Grid de Productos */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 35px;
+        }
+
+        /* Chip que muestra el filtro activo aplicado desde el menú Catálogo */
+        .filtro-activo-chip {
+            display: none;
+            align-items: center;
+            gap: 12px;
+            background-color: var(--bg-secundario);
+            border: 1px solid var(--color-oro);
+            border-radius: 30px;
+            padding: 8px 10px 8px 18px;
+            margin-bottom: 30px;
+            width: fit-content;
+            font-family: sans-serif;
+            font-size: 13px;
+            color: var(--texto-claro);
+            animation: apareceChip 0.3s ease-out;
+        }
+
+        @keyframes apareceChip {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .filtro-activo-chip strong {
+            color: var(--color-oro);
+        }
+
+        .filtro-activo-chip button {
+            background: rgba(224, 169, 109, 0.15);
+            border: none;
+            color: var(--color-oro);
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 12px;
+            line-height: 1;
+            transition: background-color 0.2s;
+        }
+
+        .filtro-activo-chip button:hover {
+            background: var(--color-oro);
+            color: var(--bg-principal);
+        }
+
+        .no-resultados {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--texto-mutado);
+            font-style: italic;
+            font-size: 15px;
+        }
+
+        .product-card {
+            background-color: var(--bg-secundario);
+            border: 1px solid var(--borde-elegante);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            border-color: rgba(224, 169, 109, 0.5);
+        }
+
+        .badge-rareza {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: rgba(15, 32, 39, 0.85);
+            color: var(--color-oro-brillo);
+            padding: 4px 10px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 1px solid var(--color-oro);
+            border-radius: 3px;
+            font-family: sans-serif;
+            z-index: 10;
+        }
+
+        .product-image-container {
+            width: 100%;
+            height: 380px;
+            background-color: #0b1320;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--borde-elegante);
+        }
+
+        /* Foto real de la portada del libro */
+        .book-cover-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .book-cover-photo {
+            transform: scale(1.06);
+        }
+
+        .product-info {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            position: relative;
+        }
+
+        /* Detallitos de fantasía: pequeños adornos curvos en las esquinas de la ficha */
+        .product-info::before,
+        .product-info::after {
+            content: "";
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            opacity: 0.4;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M2,38 C2,18 18,2 38,2' stroke='%23e0a96d' stroke-width='1.4' fill='none'/%3E%3Ccircle cx='2' cy='38' r='2' fill='%23e0a96d'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+        }
+
+        .product-info::before {
+            top: 6px;
+            left: 6px;
+        }
+
+        .product-info::after {
+            bottom: 6px;
+            right: 6px;
+            transform: rotate(180deg);
+        }
+
+        .product-metadata {
+            font-size: 12px;
+            font-family: sans-serif;
+            color: #8ecae6;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .product-name {
+            font-size: 20px;
+            color: #fff;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .product-author {
+            font-size: 14px;
+            font-style: italic;
+            color: var(--color-oro);
+            margin-bottom: 12px;
+        }
+
+        .product-desc {
+            font-size: 13px;
+            color: #b0c4de;
+            margin-bottom: 15px;
+            font-family: sans-serif;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.5;
+        }
+
+        .product-spec {
+            font-size: 12px;
+            background: rgba(255,255,255,0.04);
+            padding: 6px 10px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            color: #cbd5e1;
+            font-family: sans-serif;
+        }
+
+        .product-spec strong {
+            color: var(--color-oro);
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid var(--borde-elegante);
+        }
+
+        .product-price {
+            font-size: 22px;
+            color: #fff;
+            font-weight: bold;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .product-stock {
+            font-size: 12px;
+            color: #e63946;
+            font-family: sans-serif;
+        }
+        .product-stock.in-stock {
+            color: #a7c957;
+        }
+
+        .btn-add {
+            background-color: transparent;
+            border: 1px solid var(--color-oro);
+            color: var(--color-oro);
+            padding: 10px 18px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: sans-serif;
+            margin-top: 15px;
+            width: 100%;
+            font-weight: bold;
+        }
+
+        .btn-add:hover {
+            background-color: var(--color-oro);
+            color: var(--bg-principal);
+            box-shadow: 0 0 10px rgba(224, 169, 109, 0.4);
+        }
+
+        /* Modal de Cuenta de Usuario */
+        .account-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(2px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            z-index: 300;
+            padding: 20px;
+        }
+
+        .account-modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .account-modal {
+            background-color: var(--bg-secundario);
+            border: 1px solid var(--color-oro);
+            border-radius: 10px;
+            padding: 35px 30px 28px;
+            width: 100%;
+            max-width: 380px;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+            transform: translateY(10px);
+            transition: transform 0.3s;
+        }
+
+        .account-modal-overlay.active .account-modal {
+            transform: translateY(0);
+        }
+
+        .btn-close-modal {
+            position: absolute;
+            top: 12px;
+            right: 14px;
+            background: none;
+            border: none;
+            color: var(--texto-mutado);
+            font-size: 24px;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .btn-close-modal:hover {
+            color: var(--color-oro);
+        }
+
+        .account-tabs {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 22px;
+            border-bottom: 1px solid var(--borde-elegante);
+        }
+
+        .account-tab {
+            flex: 1;
+            background: none;
+            border: none;
+            padding: 8px 0 12px;
+            font-family: sans-serif;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--texto-mutado);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: color 0.2s, border-color 0.2s;
+        }
+
+        .account-tab.active {
+            color: var(--color-oro);
+            border-bottom-color: var(--color-oro);
+        }
+
+        .account-form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .account-form label {
+            font-size: 11px;
+            font-family: sans-serif;
+            color: var(--texto-mutado);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 10px;
+            margin-bottom: 5px;
+        }
+
+        .account-form input {
+            background-color: var(--bg-principal);
+            border: 1px solid var(--borde-elegante);
+            color: var(--texto-claro);
+            padding: 10px 12px;
+            border-radius: 4px;
+            font-family: sans-serif;
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .account-form input:focus {
+            border-color: var(--color-oro);
+        }
+
+        .account-form .btn-add {
+            margin-top: 20px;
+        }
+
+        .account-error {
+            color: #e63946;
+            font-size: 12px;
+            font-family: sans-serif;
+            min-height: 14px;
+            margin-top: 8px;
+        }
+
+        .account-disclaimer {
+            margin-top: 22px;
+            font-size: 11px;
+            color: var(--texto-mutado);
+            font-family: sans-serif;
+            text-align: center;
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        #accountLoggedInView {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .account-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--color-oro), var(--color-oro-brillo));
+            color: var(--bg-principal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 14px;
+        }
+
+        #accountLoggedInView h3 {
+            font-size: 18px;
+            color: var(--texto-claro);
+            margin-bottom: 4px;
+        }
+
+        .account-email-muted {
+            color: var(--texto-mutado);
+            font-size: 13px;
+            font-family: sans-serif;
+            margin-bottom: 18px;
+        }
+
+        /* Sidebar del Carrito de Compras */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100%;
+            background-color: var(--bg-secundario);
+            border-left: 2px solid var(--color-oro);
+            box-shadow: -10px 0 30px rgba(0,0,0,0.6);
+            z-index: 1000;
+            transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.active {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 25px;
+            border-bottom: 1px solid var(--borde-elegante);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-header h3 {
+            color: var(--color-oro);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-close-cart {
+            background: none;
+            border: none;
+            color: var(--texto-claro);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .cart-items-container {
+            flex-grow: 1;
+            padding: 25px;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .cart-item-details h4 {
+            font-size: 14px;
+            color: #fff;
+        }
+
+        .cart-item-details p {
+            font-size: 13px;
+            color: var(--color-oro);
+        }
+
+        .cart-item-remove {
+            background: none;
+            border: none;
+            color: #e63946;
+            cursor: pointer;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        .cart-footer {
+            padding: 25px;
+            border-top: 1px solid var(--borde-elegante);
+            background-color: var(--bg-principal);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .btn-checkout {
+            width: 100%;
+            background-color: var(--color-oro);
+            color: var(--bg-principal);
+            border: none;
+            padding: 14px;
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-checkout:hover {
+            background-color: var(--color-oro-brillo);
+        }
+
+        /* Responsive */
+        @media (max-width: 450px) {
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+        }
+    </style>
+    <!-- Incluimos una fuente estilizada para los títulos literarios -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Fondo decorativo: olas de "papel cortado" con textura punteada y filos dorados -->
+    <div class="bg-decor" aria-hidden="true">
+        <div class="bg-decor-side left">
+            <svg viewBox="0 0 360 1000" preserveAspectRatio="xMinYMid slice" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="puntosIzq" width="13" height="13" patternUnits="userSpaceOnUse">
+                        <circle cx="2" cy="2" r="1.3" fill="#5d7fb0" opacity="0.55"/>
+                    </pattern>
+                    <linearGradient id="olaIzq1" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#22335c"/>
+                        <stop offset="100%" stop-color="#142235"/>
+                    </linearGradient>
+                    <linearGradient id="olaIzq2" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#16264a"/>
+                        <stop offset="100%" stop-color="#0d1b2a"/>
+                    </linearGradient>
+
+                    <!-- Degradado metálico animado para la línea dorada -->
+                    <linearGradient id="metalIzq" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#9c7a3f"/>
+                        <stop offset="20%" stop-color="#fff3c4"/>
+                        <stop offset="40%" stop-color="#b8860b"/>
+                        <stop offset="60%" stop-color="#fff8dc"/>
+                        <stop offset="80%" stop-color="#b8860b"/>
+                        <stop offset="100%" stop-color="#9c7a3f"/>
+                        <animateTransform attributeName="gradientTransform" type="translate" from="-1.4 0" to="1.4 0" dur="5s" repeatCount="indefinite"/>
+                    </linearGradient>
+
+                    <!-- Pequeñas gemas doradas con brillo -->
+                    <radialGradient id="gemaIzq" cx="35%" cy="30%" r="70%">
+                        <stop offset="0%" stop-color="#fffaf0"/>
+                        <stop offset="45%" stop-color="#f4d06f"/>
+                        <stop offset="100%" stop-color="#a9790f"/>
+                    </radialGradient>
+
+                    <filter id="brilloIzq" x="-60%" y="-60%" width="220%" height="220%">
+                        <feGaussianBlur stdDeviation="2.4" result="blur"/>
+                        <feMerge>
+                            <feMergeNode in="blur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                </defs>
+
+                <path d="M0,-10 C150,40 50,150 170,220 C300,290 70,380 190,460 C310,530 60,620 180,700 C290,770 70,850 160,930 C220,970 90,990 0,1010 Z" fill="url(#puntosIzq)" opacity="0.6"/>
+                <path d="M0,20 C140,70 60,170 180,240 C290,300 90,390 190,460 C290,520 80,610 180,680 C270,740 90,810 170,880 C220,920 100,950 0,980 Z" fill="url(#olaIzq1)"/>
+                <path d="M0,70 C120,110 70,190 160,250 C250,300 100,370 170,430 C240,480 100,550 160,610 C220,660 100,720 150,780 C190,810 100,850 0,880 Z" fill="url(#olaIzq2)"/>
+
+                <path d="M15,15 C150,65 60,165 175,235 C295,300 75,385 185,455 C295,515 70,605 175,675 C275,735 75,805 155,875 C205,915 95,945 15,975" stroke="url(#metalIzq)" stroke-width="2.6" fill="none" stroke-linecap="round" filter="url(#brilloIzq)"/>
+                <circle cx="175" cy="235" r="3.2" fill="url(#gemaIzq)"/>
+                <circle cx="170" cy="610" r="3.2" fill="url(#gemaIzq)"/>
+            </svg>
+        </div>
+        <div class="bg-decor-side right">
+            <svg viewBox="0 0 360 1000" preserveAspectRatio="xMaxYMid slice" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="puntosDer" width="13" height="13" patternUnits="userSpaceOnUse">
+                        <circle cx="2" cy="2" r="1.3" fill="#5d7fb0" opacity="0.55"/>
+                    </pattern>
+                    <linearGradient id="olaDer1" x1="1" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#22335c"/>
+                        <stop offset="100%" stop-color="#142235"/>
+                    </linearGradient>
+                    <linearGradient id="olaDer2" x1="1" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#16264a"/>
+                        <stop offset="100%" stop-color="#0d1b2a"/>
+                    </linearGradient>
+
+                    <!-- Degradado metálico animado para la línea dorada -->
+                    <linearGradient id="metalDer" x1="100%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#9c7a3f"/>
+                        <stop offset="20%" stop-color="#fff3c4"/>
+                        <stop offset="40%" stop-color="#b8860b"/>
+                        <stop offset="60%" stop-color="#fff8dc"/>
+                        <stop offset="80%" stop-color="#b8860b"/>
+                        <stop offset="100%" stop-color="#9c7a3f"/>
+                        <animateTransform attributeName="gradientTransform" type="translate" from="1.4 0" to="-1.4 0" dur="5s" repeatCount="indefinite"/>
+                    </linearGradient>
+
+                    <!-- Pequeñas gemas doradas con brillo -->
+                    <radialGradient id="gemaDer" cx="65%" cy="30%" r="70%">
+                        <stop offset="0%" stop-color="#fffaf0"/>
+                        <stop offset="45%" stop-color="#f4d06f"/>
+                        <stop offset="100%" stop-color="#a9790f"/>
+                    </radialGradient>
+
+                    <filter id="brilloDer" x="-60%" y="-60%" width="220%" height="220%">
+                        <feGaussianBlur stdDeviation="2.4" result="blur"/>
+                        <feMerge>
+                            <feMergeNode in="blur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                        </feMerge>
+                    </filter>
+                </defs>
+
+                <path d="M360,-10 C210,40 310,150 190,220 C60,290 290,380 170,460 C50,530 300,620 180,700 C70,770 290,850 200,930 C140,970 270,990 360,1010 Z" fill="url(#puntosDer)" opacity="0.6"/>
+                <path d="M360,20 C220,70 300,170 180,240 C70,300 270,390 170,460 C70,520 280,610 180,680 C90,740 270,810 190,880 C140,920 260,950 360,980 Z" fill="url(#olaDer1)"/>
+                <path d="M360,70 C240,110 290,190 200,250 C110,300 260,370 190,430 C120,480 260,550 200,610 C140,660 260,720 210,780 C170,810 260,850 360,880 Z" fill="url(#olaDer2)"/>
+
+                <path d="M345,15 C210,65 300,165 185,235 C65,300 285,385 175,455 C65,515 290,605 185,675 C85,735 285,805 205,875 C155,915 265,945 345,975" stroke="url(#metalDer)" stroke-width="2.6" fill="none" stroke-linecap="round" filter="url(#brilloDer)"/>
+                <circle cx="185" cy="235" r="3.2" fill="url(#gemaDer)"/>
+                <circle cx="190" cy="610" r="3.2" fill="url(#gemaDer)"/>
+            </svg>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo-container">
+            <h1>Fantasy Editions</h1>
+            <p>EDICIONES DE COLECCIÓN PARA AMANTES DE LA FANTASÍA</p>
+        </div>
+        <nav>
+            <div class="nav-dropdown">
+                <button type="button" class="nav-link nav-dropdown-toggle" onclick="toggleCatalogMenu(event)">Catálogo ▾</button>
+                <div class="nav-dropdown-menu" id="catalogMenu">
+                    <button type="button" class="menu-item menu-item-reset" onclick="aplicarFiltroMenu('todos')">Ver todo el catálogo</button>
+                    <div class="menu-section">
+                        <span class="menu-section-title">Por Autor</span>
+                        <div id="menuAutores"></div>
+                    </div>
+                    <div class="menu-section">
+                        <span class="menu-section-title">Por Rareza</span>
+                        <div id="menuRarezas"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="account-icon-container" id="accountIconContainer" onclick="toggleAccountModal()">
+                <span id="accountLabel" style="font-size: 16px; color: var(--color-oro);">👤 Mi Cuenta</span>
+            </div>
+            <div class="cart-icon-container" onclick="toggleCart()">
+                <span style="font-size: 16px; color: var(--color-oro);">⚜ Carrito</span>
+                <div class="cart-count" id="cartCount">0</div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <h2>Joyas Literarias para Coleccionistas</h2>
+        <p>Ediciones extravagantes y con acabados únicos hechos arte</p>
+        <svg class="flourish-divider" viewBox="0 0 240 26" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M4,13 C45,1 65,25 100,13 C120,5 130,5 150,13 C175,25 195,1 236,13" stroke="var(--color-oro)" stroke-width="1.2" fill="none"/>
+            <circle cx="120" cy="13" r="2.6" fill="var(--color-oro-brillo)"/>
+        </svg>
+    </div>
+
+    <main>
+        <h3 class="section-title">Lanzamientos Exclusivos</h3>
+
+        <!-- Chip que muestra el filtro activo (se completa solo si se elige algo desde el menú Catálogo) -->
+        <div class="filtro-activo-chip" id="filtroActivoChip">
+            <span id="filtroActivoTexto"></span>
+            <button type="button" onclick="aplicarFiltroMenu('todos')" aria-label="Quitar filtro">✕</button>
+        </div>
+
+        <!-- Contenedor donde JavaScript renderizará los libros -->
+        <div class="products-grid" id="productsGrid"></div>
+    </main>
+
+    <!-- Modal de Cuenta de Usuario (Iniciar Sesión / Crear Cuenta) -->
+    <div class="account-modal-overlay" id="accountModalOverlay" onclick="cerrarModalSiFondo(event)">
+        <div class="account-modal" onclick="event.stopPropagation()">
+            <button type="button" class="btn-close-modal" onclick="toggleAccountModal()" aria-label="Cerrar">&times;</button>
+
+            <div id="accountLoggedOutView">
+                <div class="account-tabs">
+                    <button type="button" class="account-tab active" id="tabLogin" onclick="cambiarTabCuenta('login')">Iniciar Sesión</button>
+                    <button type="button" class="account-tab" id="tabRegistro" onclick="cambiarTabCuenta('registro')">Crear Cuenta</button>
+                </div>
+
+                <form id="formLogin" class="account-form" onsubmit="iniciarSesion(event)">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required placeholder="tu@email.com">
+                    <label for="loginPassword">Contraseña</label>
+                    <input type="password" id="loginPassword" required placeholder="••••••••">
+                    <p class="account-error" id="loginError"></p>
+                    <button type="submit" class="btn-add">Entrar a mi Colección</button>
+                </form>
+
+                <form id="formRegistro" class="account-form" onsubmit="crearCuenta(event)" style="display:none;">
+                    <label for="regNombre">Nombre</label>
+                    <input type="text" id="regNombre" required placeholder="Tu nombre">
+                    <label for="regEmail">Email</label>
+                    <input type="email" id="regEmail" required placeholder="tu@email.com">
+                    <label for="regPassword">Contraseña</label>
+                    <input type="password" id="regPassword" required minlength="6" placeholder="Mínimo 6 caracteres">
+                    <p class="account-error" id="regError"></p>
+                    <button type="submit" class="btn-add">Crear mi Cuenta</button>
+                </form>
+
+                <p class="account-disclaimer">⚜ Demo sin servidor: tu cuenta vive solo en esta sesión del navegador y se pierde al recargar la página.</p>
+            </div>
+
+            <div id="accountLoggedInView" style="display:none;">
+                <div class="account-avatar">⚜</div>
+                <h3 id="accountWelcomeName">¡Bienvenido!</h3>
+                <p class="account-email-muted" id="accountWelcomeEmail"></p>
+                <button type="button" class="btn-add" onclick="cerrarSesion()">Cerrar Sesión</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Barra Lateral del Carrito -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Tu Colección</h3>
+            <button class="btn-close-cart" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-items-container" id="cartItems">
+            <!-- Items del carrito agregados dinámicamente -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total Estimado:</span>
+                <span id="cartTotalText">$0.00</span>
+            </div>
+            <button class="btn-checkout" onclick="procesarCompra()">Adquirir Ediciones</button>
+        </div>
+    </div>
+
+    <script>
+        // Array de objetos basados estrictamente en el diseño de Registro "Libro"
+        // Todos los campos mapean los tipos de datos N y AN definidos.
+        const baseDeDatosLibros = [
+            {
+                ID_Libro: 1000000001,
+                Titulo: "Alas de Sangre (Edición Dracónica)",
+                Autor: "Rebecca Yarros",
+                Saga_Coleccion: "Saga Empíreo - Vol I",
+                Descripcion_Detallada: "Una edición extravagante con bordes pintados a mano con relieve de escamas de dragón negro, tapas duras forradas en terciopelo carmesí y detalles en foil de oro de 24k en toda la cubierta.",
+                Tipo_Acabado: "Bordes de Escamas 3D + Foil Dorado + Terciopelo",
+                Rareza: "Edición Limitada 500 copias",
+                Precio: 125.50,
+                Stock_Disponible: 12,
+                Url_Imagen_Principal: "images/alas-de-sangre.jpg",
+                Url_Video_Detalle: "#",
+                Peso_Gramos: 1100,
+                Estado_Visible: 1
+            },
+            {
+                ID_Libro: 1000000002,
+                Titulo: "Una Corte de Niebla y Furia (Edición Estelar)",
+                Autor: "Sarah J. Maas",
+                Saga_Coleccion: "ACOTAR - Vol II",
+                Descripcion_Detallada: "Esta imponente obra cuenta con bordes jaspeados que brillan en la oscuridad emulando el cielo de la Corte de la Noche. Ilustraciones internas a página completa firmadas por la autora.",
+                Tipo_Acabado: "Bordes Luminiscentes + Ilustraciones Premium",
+                Rareza: "Ultra Rare",
+                Precio: 145.00,
+                Stock_Disponible: 4,
+                Url_Imagen_Principal: "images/corte-de-niebla-y-furia.jpg",
+                Url_Video_Detalle: "#",
+                Peso_Gramos: 1250,
+                Estado_Visible: 1
+            },
+            {
+                ID_Libro: 1000000003,
+                Titulo: "De Sangre y Cenizas (Edición de la Emperatriz)",
+                Autor: "Jennifer L. Armentrout",
+                Saga_Coleccion: "De Sangre y Cenizas - Vol I",
+                Descripcion_Detallada: "Presenta bordes dorados metalizados en corte espejo y cubiertas con relieves góticos barrocos metálicos en las esquinas. Incluye un marcapáginas de metal forjado.",
+                Tipo_Acabado: "Corte Espejo Oro + Cantoneras Metálicas",
+                Rareza: "Primera Edición Especial",
+                Precio: 98.00,
+                Stock_Disponible: 25,
+                Url_Imagen_Principal: "images/de-sangre-y-cenizas.png",
+                Url_Video_Detalle: "#",
+                Peso_Gramos: 950,
+                Estado_Visible: 1
+            },
+            {
+                ID_Libro: 1000000004,
+                Titulo: "El Rey Marcado (Edición Grishaverse)",
+                Autor: "Leigh Bardugo",
+                Saga_Coleccion: "Duología Nikolai - Vol I",
+                Descripcion_Detallada: "Edición con los tres cantos pintados con motivos de zorros y fuego sagrado. Guardas internas diseñadas exclusivamente por artistas de fantasía con acabados holográficos.",
+                Tipo_Acabado: "Cantos Ilustrados + Guardas Holográficas",
+                Rareza: "Edición Coleccionista",
+                Precio: 110.00,
+                Stock_Disponible: 0, // No disponible
+                Url_Imagen_Principal: "images/rey-marcado.png",
+                Url_Video_Detalle: "#",
+                Peso_Gramos: 1050,
+                Estado_Visible: 1
+            },
+            {
+                ID_Libro: 1000000005,
+                Titulo: "Libro Oculto de Prueba",
+                Autor: "Anónimo",
+                Saga_Coleccion: "Ninguna",
+                Descripcion_Detallada: "Este libro no debería verse porque su Estado_Visible es 0.",
+                Tipo_Acabado: "Ninguno",
+                Rareza: "Común",
+                Precio: 10.00,
+                Stock_Disponible: 1,
+                Url_Imagen_Principal: "",
+                Url_Video_Detalle: "",
+                Peso_Gramos: 200,
+                Estado_Visible: 0 // Campo que evita la renderización en la interfaz
+            }
+        ];
+
+        // Estado de la aplicación en memoria (Carrito)
+        let carrito = [];
+
+        // Estado de cuentas de usuario en memoria (sin backend: se pierde al recargar la página)
+        let usuariosRegistrados = [];
+        let usuarioActual = null;
+
+        // Abre/cierra el modal de cuenta
+        function toggleAccountModal() {
+            document.getElementById("accountModalOverlay").classList.toggle("active");
+        }
+
+        // Cierra el modal solo si se hace clic en el fondo oscuro, no en el contenido
+        function cerrarModalSiFondo(evento) {
+            if (evento.target.id === "accountModalOverlay") {
+                toggleAccountModal();
+            }
+        }
+
+        // Cambia entre la pestaña de Iniciar Sesión y Crear Cuenta
+        function cambiarTabCuenta(tab) {
+            const esLogin = tab === "login";
+            document.getElementById("tabLogin").classList.toggle("active", esLogin);
+            document.getElementById("tabRegistro").classList.toggle("active", !esLogin);
+            document.getElementById("formLogin").style.display = esLogin ? "flex" : "none";
+            document.getElementById("formRegistro").style.display = esLogin ? "none" : "flex";
+            document.getElementById("loginError").textContent = "";
+            document.getElementById("regError").textContent = "";
+        }
+
+        // Crea una cuenta nueva en memoria y deja la sesión iniciada
+        function crearCuenta(evento) {
+            evento.preventDefault();
+            const nombre = document.getElementById("regNombre").value.trim();
+            const email = document.getElementById("regEmail").value.trim().toLowerCase();
+            const password = document.getElementById("regPassword").value;
+            const errorEl = document.getElementById("regError");
+
+            if (usuariosRegistrados.some(u => u.email === email)) {
+                errorEl.textContent = "Ya existe una cuenta registrada con ese email.";
+                return;
+            }
+
+            const nuevoUsuario = { nombre, email, password };
+            usuariosRegistrados.push(nuevoUsuario);
+            iniciarSesionDirecta(nuevoUsuario);
+        }
+
+        // Valida credenciales contra los usuarios registrados en esta sesión
+        function iniciarSesion(evento) {
+            evento.preventDefault();
+            const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+            const password = document.getElementById("loginPassword").value;
+            const errorEl = document.getElementById("loginError");
+
+            const usuario = usuariosRegistrados.find(u => u.email === email && u.password === password);
+            if (!usuario) {
+                errorEl.textContent = "Email o contraseña incorrectos.";
+                return;
+            }
+            iniciarSesionDirecta(usuario);
+        }
+
+        function iniciarSesionDirecta(usuario) {
+            usuarioActual = usuario;
+            actualizarInterfazCuenta();
+            document.getElementById("formLogin").reset();
+            document.getElementById("formRegistro").reset();
+            document.getElementById("loginError").textContent = "";
+            document.getElementById("regError").textContent = "";
+            toggleAccountModal();
+        }
+
+        function cerrarSesion() {
+            usuarioActual = null;
+            actualizarInterfazCuenta();
+            toggleAccountModal();
+        }
+
+        // Refleja el estado de sesión en el botón del header y en el modal
+        function actualizarInterfazCuenta() {
+            const label = document.getElementById("accountLabel");
+            const vistaFuera = document.getElementById("accountLoggedOutView");
+            const vistaDentro = document.getElementById("accountLoggedInView");
+
+            if (usuarioActual) {
+                label.textContent = `👤 ${usuarioActual.nombre.split(" ")[0]}`;
+                vistaFuera.style.display = "none";
+                vistaDentro.style.display = "flex";
+                document.getElementById("accountWelcomeName").textContent = `¡Bienvenido, ${usuarioActual.nombre}!`;
+                document.getElementById("accountWelcomeEmail").textContent = usuarioActual.email;
+            } else {
+                label.textContent = "👤 Mi Cuenta";
+                vistaFuera.style.display = "block";
+                vistaDentro.style.display = "none";
+            }
+        }
+
+        // Filtro activo aplicado desde el menú Catálogo (tipo: "todos" | "autor" | "rareza")
+        let filtroActivo = { tipo: "todos", valor: null };
+
+        // Llena el menú "Catálogo" con los autores y rarezas presentes en el catálogo visible
+        function poblarMenuCatalogo() {
+            const librosVisibles = baseDeDatosLibros.filter(libro => libro.Estado_Visible === 1);
+
+            const autoresUnicos = [...new Set(librosVisibles.map(libro => libro.Autor))].sort();
+            const contenedorAutores = document.getElementById("menuAutores");
+            autoresUnicos.forEach(autor => {
+                const item = document.createElement("button");
+                item.type = "button";
+                item.className = "menu-item";
+                item.textContent = autor;
+                item.onclick = () => aplicarFiltroMenu("autor", autor);
+                contenedorAutores.appendChild(item);
+            });
+
+            const rarezasUnicas = [...new Set(librosVisibles.map(libro => libro.Rareza))].sort();
+            const contenedorRarezas = document.getElementById("menuRarezas");
+            rarezasUnicas.forEach(rareza => {
+                const item = document.createElement("button");
+                item.type = "button";
+                item.className = "menu-item";
+                item.textContent = rareza;
+                item.onclick = () => aplicarFiltroMenu("rareza", rareza);
+                contenedorRarezas.appendChild(item);
+            });
+        }
+
+        // Controla el menú desplegable del botón "Catálogo"
+        function toggleCatalogMenu(evento) {
+            evento.stopPropagation();
+            document.getElementById("catalogMenu").classList.toggle("active");
+        }
+
+        document.addEventListener("click", function(evento) {
+            const menu = document.getElementById("catalogMenu");
+            const contenedor = document.querySelector(".nav-dropdown");
+            if (menu && contenedor && !contenedor.contains(evento.target)) {
+                menu.classList.remove("active");
+            }
+        });
+
+        // Aplica el filtro elegido desde el menú Catálogo (autor, rareza, o "todos" para limpiar)
+        function aplicarFiltroMenu(tipo, valor) {
+            filtroActivo = tipo === "todos" ? { tipo: "todos", valor: null } : { tipo, valor };
+            document.getElementById("catalogMenu").classList.remove("active");
+            renderizarCatalogo();
+            document.querySelector(".section-title").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        // Muestra u oculta el chip que indica qué filtro está activo
+        function actualizarChipFiltro() {
+            const chip = document.getElementById("filtroActivoChip");
+            const texto = document.getElementById("filtroActivoTexto");
+
+            if (filtroActivo.tipo === "todos") {
+                chip.style.display = "none";
+                return;
+            }
+
+            const etiqueta = filtroActivo.tipo === "autor" ? "Autor" : "Rareza";
+            texto.innerHTML = `Filtrando por <strong>${etiqueta}:</strong> ${filtroActivo.valor}`;
+            chip.style.display = "flex";
+        }
+
+        // Función para renderizar el catálogo web aplicando el filtro activo del menú Catálogo
+        function renderizarCatalogo() {
+            const grid = document.getElementById("productsGrid");
+            grid.innerHTML = "";
+
+            // Filtramos por el campo Estado_Visible: N(1) del registro
+            let librosVisibles = baseDeDatosLibros.filter(libro => libro.Estado_Visible === 1);
+
+            if (filtroActivo.tipo === "autor") {
+                librosVisibles = librosVisibles.filter(libro => libro.Autor === filtroActivo.valor);
+            } else if (filtroActivo.tipo === "rareza") {
+                librosVisibles = librosVisibles.filter(libro => libro.Rareza === filtroActivo.valor);
+            }
+
+            actualizarChipFiltro();
+
+            if (librosVisibles.length === 0) {
+                grid.innerHTML = `<p class="no-resultados">No encontramos ediciones que coincidan con este filtro.</p>`;
+                return;
+            }
+
+            librosVisibles.forEach(libro => {
+                // Formateamos las existencias en base al stock disponible
+                const tieneStock = libro.Stock_Disponible > 0;
+                const stockClase = tieneStock ? "in-stock" : "";
+                const stockTexto = tieneStock ? `Stock: ${libro.Stock_Disponible} u.` : "AGOTADO";
+
+                const tarjetaHTML = `
+                    <div class="product-card">
+                        <span class="badge-rareza">${libro.Rareza}</span>
+                        <div class="product-image-container">
+                            <img class="book-cover-photo" src="${libro.Url_Imagen_Principal}" alt="${libro.Titulo}" loading="lazy">
+                        </div>
+                        <div class="product-info">
+                            <span class="product-metadata">${libro.Saga_Coleccion} | ID: ${libro.ID_Libro}</span>
+                            <h4 class="product-name">${libro.Titulo}</h4>
+                            <p class="product-author">Por ${libro.Autor}</p>
+                            <p class="product-desc">${libro.Descripcion_Detallada}</p>
+                            
+                            <div class="product-spec">
+                                <strong>Acabado único:</strong> ${libro.Tipo_Acabado}<br>
+                                <span style="font-size:11px; color:#8ecae6;">Peso de envío: ${libro.Peso_Gramos}g</span>
+                            </div>
+
+                            <div class="product-footer">
+                                <span class="product-price">$${libro.Precio.toFixed(2)}</span>
+                                <span class="product-stock ${stockClase}">${stockTexto}</span>
+                            </div>
+
+                            <button class="btn-add" ${tieneStock ? "" : "disabled style='border-color:#555; color:#555;'"} onclick="agregarAlCarrito(${libro.ID_Libro})">
+                                ${tieneStock ? "Añadir a la Colección" : "Fuera de Stock"}
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += tarjetaHTML;
+            });
+        }
+
+        // Acciones del Carrito interactivo
+        function toggleCart() {
+            const sidebar = document.getElementById("cartSidebar");
+            sidebar.classList.toggle("active");
+        }
+
+        function agregarAlCarrito(idLibro) {
+            const libroSeleccionado = baseDeDatosLibros.find(l => l.ID_Libro === idLibro);
+            
+            if (libroSeleccionado && libroSeleccionado.Stock_Disponible > 0) {
+                carrito.push(libroSeleccionado);
+                actualizarInterfazCarrito();
+                
+                // Efecto visual rápido para indicar que se añadió
+                const cartIcon = document.querySelector(".cart-icon-container");
+                cartIcon.style.transform = "scale(1.1)";
+                setTimeout(() => cartIcon.style.transform = "scale(1)", 200);
+            }
+        }
+
+        function eliminarDelCarrito(index) {
+            carrito.splice(index, 1);
+            actualizarInterfazCarrito();
+        }
+
+        function actualizarInterfazCarrito() {
+            // Actualizar contador superior
+            document.getElementById("cartCount").innerText = carrito.length;
+
+            // Actualizar lista interna
+            const contenedorItems = document.getElementById("cartItems");
+            contenedorItems.innerHTML = "";
+
+            let total = 0;
+
+            if (carrito.length === 0) {
+                contenedorItems.innerHTML = "<p style='color: #a3b18a; text-align:center; font-style:italic; margin-top:30px;'>El carrito está vacío. Añade una reliquia literaria.</p>";
+            } else {
+                carrito.forEach((libro, index) => {
+                    total += libro.Precio;
+                    contenedorItems.innerHTML += `
+                        <div class="cart-item">
+                            <div class="cart-item-details">
+                                <h4>${libro.Titulo}</h4>
+                                <p>$${libro.Precio.toFixed(2)}</p>
+                            </div>
+                            <button class="cart-item-remove" onclick="eliminarDelCarrito(${index})">Quitar</button>
+                        </div>
+                    `;
+                });
+            }
+
+            // Actualizar el total de la compra
+            document.getElementById("cartTotalText").innerText = `$${total.toFixed(2)}`;
+        }
+
+        function procesarCompra() {
+            if (carrito.length === 0) {
+                alert("Tu carrito está vacío. No has seleccionado ninguna edición especial.");
+                return;
+            }
+            alert(`¡Felicidades Coleccionista! Has adquirido ${carrito.length} ediciones de fantasía únicas.\n\nProcesando envío seguro para tus libros de colección.`);
+            carrito = [];
+            actualizarInterfazCarrito();
+            toggleCart();
+        }
+
+        // Inicializar la carga de la aplicación al abrir el archivo
+        window.onload = function() {
+            poblarMenuCatalogo();
+            renderizarCatalogo();
+        };
+    </script>
+</body>
+</html>
